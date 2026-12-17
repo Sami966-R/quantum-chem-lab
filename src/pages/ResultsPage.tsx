@@ -8,8 +8,7 @@ import { BarChart3, RefreshCw, AlertCircle } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import { Skeleton } from "@/components/ui/skeleton";
 
-const API_URL = import.meta.env.VITE_API_URL || "https://fastapi-backend-3-wqvz.onrender.com";
-const HEADERS = { "ngrok-skip-browser-warning": "true" };
+const API_URL = "/api";
 
 function useFetch<T>(endpoint: string) {
   const [data, setData] = useState<T | null>(null);
@@ -19,7 +18,7 @@ function useFetch<T>(endpoint: string) {
   const refetch = useCallback(async () => {
     try {
       setLoading(true);
-      const res = await fetch(`${API_URL}${endpoint}`, { headers: HEADERS });
+      const res = await fetch(`${API_URL}${endpoint}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
       setData(json);
@@ -86,7 +85,7 @@ const ResultsPage = () => {
             <span className="font-mono text-xs uppercase tracking-widest text-accent">Results Visualization</span>
           </div>
           <h1 className="text-3xl font-bold text-foreground">Results Dashboard</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Live data from backend API endpoints</p>
+          <p className="mt-2 text-sm text-muted-foreground">Saved evaluation data from ml_results.json · Loaded via the portfolio API</p>
         </motion.div>
 
         <div className="grid gap-6">
