@@ -14,51 +14,51 @@ const fadeUp = {
 const stages = [
   {
     icon: Dna,
-    title: "SMILES Input",
-    desc: "User provides a molecular SMILES string. RDKit parses it into atoms (nodes) and bonds (edges).",
+    title: "SMILES input",
+    desc: "RDKit reads a molecule from a SMILES string.",
     color: "from-purple-500 to-purple-700",
     glow: "rgba(168,85,247,0.45)",
-    detail: "Features: atomic number, degree, charge, hybridisation, aromaticity, H count",
+    detail: "Atoms and bonds define its structure.",
   },
   {
     icon: Database,
-    title: "RDKit Featurisation",
-    desc: "Atoms become graph nodes with 6 features. Bonds become edges with type, conjugation, ring membership.",
+    title: "Graph construction",
+    desc: "Each atom becomes a node with six features.",
     color: "from-blue-500 to-blue-700",
     glow: "rgba(59,130,246,0.45)",
-    detail: "Pre-trained on ChEMBL 36 — 2M+ bioactivity datapoints",
+    detail: "Bonds connect neighbouring nodes.",
   },
   {
     icon: Cpu,
-    title: "GINEConv GNN",
-    desc: "5 message-passing layers with hidden dim 256. Each layer aggregates atom and bond features from neighbours.",
+    title: "GIN encoder",
+    desc: "Two GINConv layers aggregate information from neighbouring atoms.",
     color: "from-cyan-500 to-cyan-700",
     glow: "rgba(0,212,255,0.45)",
-    detail: "Architecture: GINEConv → ReLU → Global Mean Pool → FC layers",
+    detail: "128 hidden channels",
   },
   {
     icon: Zap,
-    title: "Quantum Augmentation",
-    desc: "Simulated HOMO-LUMO gap, molecular polarisability, dipole moment proxies added as extra features.",
+    title: "Sum pooling",
+    desc: "The network sums atom embeddings into a single vector.",
     color: "from-teal-500 to-teal-700",
     glow: "rgba(20,184,166,0.45)",
-    detail: "Quantum Mode confidence: 94.2% | Hybrid Mode: 93.8% | Classical: 89.5%",
+    detail: "One representation per molecule",
   },
   {
     icon: Target,
-    title: "Binding Affinity Prediction",
-    desc: "Outputs pKd score (2–12 scale), energy in kcal/mol. Fine-tuned on PDBbind v2013 core set.",
+    title: "Affinity estimate",
+    desc: "A regression head maps the molecular vector to an affinity estimate.",
     color: "from-green-500 to-green-700",
     glow: "rgba(0,255,136,0.45)",
-    detail: "Higher pKd = stronger binding. Fine-tuned on 2,764 protein-ligand complexes.",
+    detail: "All three modes share this calculation.",
   },
   {
     icon: BarChart3,
-    title: "Drug Candidate Report",
-    desc: "QED stability score, protein target ID (80+ PDB mappings), virtual screening rank across 147 compounds.",
+    title: "Prototype report",
+    desc: "The API adds a mode label and a simulated percentage.",
     color: "from-lime-500 to-lime-700",
     glow: "rgba(163,230,53,0.45)",
-    detail: "Top candidate: 2PQ9 (HIV Protease, pKd 11.9) from virtual screening run.",
+    detail: "Target assignments use rules.",
   },
 ];
 
@@ -73,47 +73,29 @@ const modes = [
     badgeColor: "bg-blue-500/20 text-blue-300",
     icon: Cpu,
     iconColor: "text-blue-400",
-    features: [
-      "Standard GIN graph features only",
-      "Atom features: atomic number, degree, hybridisation",
-      "Aromaticity flag, H count, formal charge",
-      "Bond features: type, conjugation, ring membership",
-      "Fastest prediction mode",
-    ],
+    features: ["Graph model baseline","Shared GIN regression output"],
   },
   {
     title: "Hybrid Mode",
     confidence: "93.8",
-    badge: "Recommended",
+    badge: null,
     color: "border-cyan-500/40",
     glow: "rgba(0,212,255,0.35)",
     badgeColor: "bg-cyan-500/20 text-cyan-300",
     icon: Zap,
     iconColor: "text-cyan-400",
-    features: [
-      "Classical GIN features +",
-      "Simulated HOMO-LUMO gap approximation",
-      "Molecular polarisability estimate",
-      "Dipole moment proxy features",
-      "Electron density distribution estimates",
-    ],
+    features: ["Hybrid display preset","Shared GIN regression output"],
   },
   {
     title: "Quantum Mode",
     confidence: "94.2",
-    badge: "Most Advanced",
+    badge: null,
     color: "border-purple-500/40",
     glow: "rgba(123,47,247,0.35)",
     badgeColor: "bg-purple-500/20 text-purple-300",
     icon: Sparkles,
     iconColor: "text-purple-400",
-    features: [
-      "Full quantum circuit-inspired augmentation",
-      "Hybrid features + variational circuit descriptors",
-      "FidelityQuantumKernel VQE Ansatz pipeline",
-      "Highest confidence prediction",
-      "Note: quantum features are simulated, not real hardware",
-    ],
+    features: ["Quantum-inspired display preset","Shared GIN regression output"],
   },
 ];
 
@@ -121,7 +103,7 @@ const modes = [
 const concepts = [
   {
     title: "Superposition",
-    desc: "A qubit can be 0 and 1 simultaneously, exploring many molecular states in parallel.",
+    desc: "A qubit can occupy a superposition of the zero and one basis states.",
     svg: (
       <svg viewBox="0 0 100 100" className="h-24 w-24">
         <circle cx="50" cy="50" r="35" fill="none" stroke="#00d4ff" strokeWidth="1" opacity="0.4" />
@@ -180,8 +162,7 @@ const QuantumPage = () => (
         </h1>
         {/* FIXED subtitle */}
         <p className="mx-auto mt-4 max-w-2xl text-base text-gray-300">
-          Simulating quantum-mechanical molecular behaviour to predict binding affinity at
-          unprecedented accuracy — from SMILES string to ranked drug candidate in milliseconds.
+          Explore the graph model behind the FastAPI prototype and the quantum concepts studied in separate notebook experiments.
         </p>
       </motion.div>
 
@@ -208,9 +189,9 @@ const QuantumPage = () => (
           <circle cx="300" cy="100" r="28" fill="#0a1a2e" stroke="#00d4ff" strokeWidth="2" />
           <circle cx="500" cy="100" r="20" fill="#0a2e1a" stroke="#00ff88" strokeWidth="1.5" />
           {/* FIXED node labels */}
-          <text x="100" y="155" textAnchor="middle" fill="#9ca3af" fontSize="10" fontFamily="monospace">Quantum Circuit</text>
+          <text x="100" y="155" textAnchor="middle" fill="#9ca3af" fontSize="10" fontFamily="monospace">Molecular graph</text>
           <text x="300" y="158" textAnchor="middle" fill="#00d4ff" fontSize="11" fontFamily="monospace" fontWeight="bold">QuantaCure GIN</text>
-          <text x="500" y="155" textAnchor="middle" fill="#9ca3af" fontSize="10" fontFamily="monospace">Drug Candidate</text>
+          <text x="500" y="155" textAnchor="middle" fill="#9ca3af" fontSize="10" fontFamily="monospace">Affinity estimate</text>
         </svg>
       </motion.div>
     </section>
@@ -221,7 +202,7 @@ const QuantumPage = () => (
         <h2 className="bg-gradient-to-r from-orange-400 via-purple-400 to-cyan-400 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">
           System Architecture
         </h2>
-        <p className="mt-3 text-sm text-gray-400">How QuantaCure works end to end — from molecule input to drug candidate output</p>
+        <p className="mt-3 text-sm text-gray-400">How the FastAPI prototype processes a molecule</p>
       </motion.div>
 
       <div className="relative grid gap-6 md:grid-cols-3 lg:grid-cols-6">
@@ -266,9 +247,9 @@ const QuantumPage = () => (
     <section className="container mx-auto px-4 py-16">
       <motion.div {...fadeUp} className="text-center mb-12">
         <h2 className="bg-gradient-to-r from-orange-400 via-purple-400 to-cyan-400 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">
-          Three Prediction Modes
+          Three simulation presets
         </h2>
-        <p className="mt-3 text-sm text-gray-400">Select the mode in the Molecule Lab — each adds more quantum features</p>
+        <p className="mt-3 text-sm text-gray-400">The prototype assigns a fixed percentage to each mode. These values illustrate the interface and do not measure prediction accuracy.</p>
       </motion.div>
 
       <div className="grid gap-6 md:grid-cols-3">
@@ -293,7 +274,7 @@ const QuantumPage = () => (
               <span className="bg-gradient-to-r from-orange-400 via-purple-400 to-cyan-400 bg-clip-text text-3xl font-black text-transparent">
                 {m.confidence}%
               </span>
-              <span className="text-xs text-gray-400">confidence</span>
+              <span className="text-xs text-gray-400">demo preset</span>
             </div>
             <ul className="mt-4 space-y-2">
               {m.features.map((f) => (
@@ -346,7 +327,7 @@ const QuantumPage = () => (
             "Quantum features are simulated — not run on real quantum hardware (acknowledged in FYP report)",
             "Protein classification for novel molecules uses rule-based heuristics",
             "Model fine-tuned on PDBbind v2013 — not the latest version",
-            "Virtual screening covers 147 compounds from the core set",
+            "The recorded training run used 147 pairs. Molecule Lab displays 195 saved records.",
           ].map((l) => (
             <li key={l} className="flex items-start gap-2 text-sm text-gray-300">
               <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" />

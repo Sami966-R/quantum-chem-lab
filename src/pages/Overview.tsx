@@ -1,79 +1,72 @@
-import { motion } from "framer-motion";
-import { BookOpen, Target, Atom } from "lucide-react";
+import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
+import SiteFooter from "@/components/SiteFooter";
 
-const Overview = () => (
-  <div className="min-h-screen bg-background text-foreground">
-    <Navigation />
-    <div className="container mx-auto px-4 pt-24 pb-20">
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-12">
-        <div className="mb-2 flex items-center gap-2">
-          <BookOpen className="h-5 w-5 text-accent" />
-          <span className="font-mono text-xs uppercase tracking-widest text-accent">Research Overview</span>
-        </div>
-        <h1 className="text-4xl font-bold text-foreground">Research Overview</h1>
-      </motion.div>
+const backend = "https://github.com/Sami966-R/fastapi-backend/blob/main/";
+const models = [
+  {
+    name: "GIN · API architecture",
+    file: "main.py",
+    description: "RDKit converts a SMILES string into a graph. Each atom has six features. Two GIN layers with 128 hidden channels exchange information between neighbours. Sum pooling combines the atoms into one molecular representation for regression.",
+  },
+  {
+    name: "DualGNN · Training run",
+    file: "final_ML_backend.ipynb",
+    description: "One encoder reads the ligand and another reads the protein pocket. The model pools each graph separately, joins the two representations and estimates binding affinity. This run used 147 pairs over 30 epochs.",
+  },
+  {
+    name: "Hybrid · Quantum experiments",
+    file: "hybrid_quantum_pipline_Testing.ipynb",
+    description: "The research notebook explores quantum feature maps and fidelity kernels alongside graph learning. The public demo presents the simulation design and saved outputs.",
+  },
+];
 
-      <div className="grid gap-8 lg:grid-cols-2">
-        {/* Problem Statement */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="glass-card p-6">
-          <div className="mb-4 flex items-center gap-2">
-            <Atom className="h-5 w-5 text-accent" />
-            <h2 className="text-xl font-bold text-foreground">Problem Statement</h2>
+export default function Overview() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Navigation />
+      <main className="mx-auto max-w-6xl px-5 pt-28 pb-12">
+        <p className="font-mono text-xs uppercase tracking-widest text-orange-400">Research overview</p>
+        <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight md:text-5xl">How does a molecule bind to a protein?</h1>
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+          QuantaCure explores how molecular structure and the shape of a protein pocket can help estimate binding affinity.
+          The project uses ChEMBL for molecular representation learning and PDBbind for protein–ligand examples.
+        </p>
+        <section className="mt-10 grid overflow-hidden rounded-2xl border border-cyan-400/30 bg-card md:grid-cols-2">
+          <div className="flex items-center justify-center bg-white p-4">
+            <img src="/api/structure/10gs" alt="RDKit drawing of the ligand in PDB entry 10gs" width="420" height="220" />
           </div>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            Drug discovery is a time-consuming and computationally expensive process that can take over a decade and cost billions of dollars. Traditional computational chemistry methods struggle to accurately model molecular properties at the quantum level, limiting the efficiency of virtual screening and lead optimization.
-          </p>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            This project uses <span className="text-accent font-medium">machine learning</span> to predict molecular properties using real scientific datasets, bridging the gap between computational cost and prediction accuracy. By leveraging classical ML models and preparing a framework for quantum computing integration, we aim to accelerate the drug discovery pipeline.
-          </p>
-        </motion.div>
-
-        {/* Objectives */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="glass-card p-6">
-          <div className="mb-4 flex items-center gap-2">
-            <Target className="h-5 w-5 text-accent" />
-            <h2 className="text-xl font-bold text-foreground">Research Objectives</h2>
+          <div className="p-7">
+            <p className="font-mono text-xs uppercase tracking-widest text-cyan-400">PDBbind · 10gs</p>
+            <h2 className="mt-3 text-2xl font-bold">Recorded affinity 3.82</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">This example pairs a structure drawn from the saved SMILES string with its recorded affinity. Explore 195 entries by PDB ID or molecular fragment.</p>
+            <Link className="mt-5 inline-block font-semibold text-cyan-400 hover:underline" to="/molecule-testing">Open Molecule Lab →</Link>
           </div>
-          <ul className="space-y-3">
-            {[
-              "Train classical ML models (Random Forest, SVM, Gradient Boosting, Neural Networks) on molecular datasets for property prediction",
-              "Compare model performance using rigorous evaluation metrics (RMSE, MAE, R² Score)",
-              "Enable molecule property prediction via an interactive testing interface",
-              "Prepare a modular framework for future quantum computing integration using VQE and QAOA algorithms",
-              "Validate predictions against established benchmark datasets (ChEMBL 36 & PBDBind)",
-            ].map((obj, i) => (
-              <li key={i} className="flex gap-3 text-sm text-muted-foreground">
-                <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-primary/20 font-mono text-[10px] font-bold text-primary">
-                  {i + 1}
-                </span>
-                <span>{obj}</span>
-              </li>
-            ))}
-          </ul>
-        </motion.div>
-      </div>
-
-      {/* Methodology */}
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="mt-8 glass-card p-6">
-        <h2 className="mb-4 text-xl font-bold text-foreground">Methodology Overview</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { step: "01", title: "Data Collection", desc: "Gather molecular data from ChEMBL 36 (chemreps) and PBDBind benchmark datasets" },
-            { step: "02", title: "Feature Engineering", desc: "Extract molecular descriptors, fingerprints, and binding affinity features" },
-            { step: "03", title: "Model Training", desc: "Train and optimize classical ML models with cross-validation" },
-            { step: "04", title: "Evaluation", desc: "Compare models and prepare quantum-ready framework" },
-          ].map((m) => (
-            <div key={m.step} className="rounded-md bg-muted/30 p-4">
-              <div className="mb-2 font-mono text-2xl font-bold text-accent">{m.step}</div>
-              <div className="mb-1 font-mono text-xs font-bold uppercase tracking-wider text-foreground">{m.title}</div>
-              <p className="text-xs text-muted-foreground">{m.desc}</p>
-            </div>
+        </section>
+        <h2 className="mt-14 text-2xl font-bold">Model architecture</h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          {models.map(model => (
+            <article className="flex flex-col rounded-xl border bg-card p-5" key={model.file}>
+              <h3 className="font-semibold text-cyan-400">{model.name}</h3>
+              <p className="my-4 flex-1 text-sm leading-6 text-muted-foreground">{model.description}</p>
+              <a className="text-sm underline underline-offset-4" href={backend + model.file}>View implementation ↗</a>
+            </article>
           ))}
         </div>
-      </motion.div>
+        <section className="mt-12 border-t pt-8">
+          <h2 className="text-2xl font-bold">Reading the results</h2>
+          <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">
+            The saved DualGNN run reported R² of 0.32, RMSE of 1.57 and MAE of 1.14.
+            The evaluation samples appeared in training, so these scores describe that run. Performance on unseen complexes remains unmeasured.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-6 text-cyan-400">
+            <Link to="/benchmark">Training history →</Link>
+            <Link to="/results">Error distribution →</Link>
+            <a href={backend + "ARCHITECTURE.md"}>FastAPI design ↗</a>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
     </div>
-  </div>
-);
-
-export default Overview;
+  );
+}

@@ -20,12 +20,11 @@ const DrugPage = () => {
           {...fadeUp}
           className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-orange-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent"
         >
-          Molecular Binding Affinity Predictor
+          From Structure to Affinity
         </motion.h1>
 
         <motion.p {...fadeUp} className="mt-6 text-gray-400 max-w-2xl mx-auto">
-          Enter molecular SMILES and let our Quantum-augmented GNN model predict
-          binding affinity, stability, and drug potential.
+          Follow the model design below or <a className="text-cyan-400 underline" href="/molecule-testing">explore saved ligand structures</a> in Molecule Lab.
         </motion.p>
       </section>
       <div className="mt-12 flex justify-center">
@@ -45,22 +44,22 @@ const DrugPage = () => {
           {
             icon: <Atom />,
             title: "SMILES Input",
-            desc: "Provide molecular structure as SMILES string",
+            desc: "A SMILES string describes the ligand.",
           },
           {
             icon: <FlaskConical />,
             title: "RDKit Graph",
-            desc: "Converted into atoms and bonds graph",
+            desc: "RDKit represents atoms as nodes and bonds as edges.",
           },
           {
             icon: <Cpu />,
             title: "GNN Processing",
-            desc: "Processed through GINEConv layers",
+            desc: "The research model combines ligand and protein pocket information.",
           },
           {
             icon: <Sparkles />,
-            title: "Prediction Output",
-            desc: "pKd, energy, stability & target",
+            title: "Saved output",
+            desc: "The Results page compares estimated and recorded affinities.",
           },
         ].map((step, i) => (
           <motion.div

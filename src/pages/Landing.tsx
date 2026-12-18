@@ -19,28 +19,28 @@ const fadeUp = {
 
 // FIXED: Real stats from your actual backend/model
 const stats = [
-  { value: 2, suffix: "M+", label: "ChEMBL Bioactivity Datapoints" },
-  { value: 2764, suffix: "", label: "PDBbind Protein-Ligand Complexes" },
-  { value: 94, suffix: ".2%", label: "Quantum Mode Confidence" },
-  { value: 3, suffix: "", label: "Prediction Modes" },
+  { value: 149996, suffix: "", label: "Valid ChEMBL graphs" },
+  { value: 147, suffix: "", label: "Training pairs" },
+  { value: 30, suffix: "", label: "Training epochs" },
+  { value: 195, suffix: "", label: "Searchable lab records" },
 ];
 
 // FIXED: Correct drug discovery steps
 const steps = [
   {
     icon: Upload,
-    title: "Input SMILES",
-    desc: "Enter any molecular SMILES string — our system parses it instantly using RDKit into an atom-bond graph.",
+    title: "Find a ligand",
+    desc: "Search by PDB ID or SMILES fragment. Open a saved record to see its structure, molecular formula and affinity.",
   },
   {
     icon: Cpu,
-    title: "GIN Model Processes",
-    desc: "5-layer GINEConv graph neural network reads atom and bond features, running Classical, Hybrid, or Quantum mode.",
+    title: "Read the graph",
+    desc: "Atoms form nodes and chemical bonds form edges. The network learns a representation by combining information from neighbouring atoms.",
   },
   {
     icon: FileCheck,
-    title: "Get pKd + Stability",
-    desc: "Receive binding affinity (pKd), energy score, QED stability, protein target, and virtual screening rank.",
+    title: "Explore results",
+    desc: "Follow 30 epochs of training and compare saved predictions with recorded values on the Results page.",
   },
 ];
 
@@ -49,28 +49,28 @@ const tech = [
   {
     icon: Atom,
     title: "Quantum Simulation",
-    desc: "Simulated HOMO-LUMO gap, polarisability, and dipole moment augment classical GNN features.",
-    back: "Quantum mode adds circuit-inspired feature augmentation on top of Hybrid mode for highest-confidence binding predictions.",
+    desc: "The hybrid notebooks explore quantum feature maps and molecular similarity.",
+    back: "The Quantum page explains the simulation and the three mode labels used in the prototype.",
   },
   {
     icon: Brain,
     title: "Graph Neural Network",
-    desc: "GINEConv architecture captures atom-bond topology across 5 message-passing layers.",
-    back: "Pre-trained on ChEMBL 36 (2M datapoints), fine-tuned on PDBbind v2013 (2,764 complexes) for precise pKd output.",
+    desc: "The DualGNN model reads a ligand graph and a protein pocket graph.",
+    back: "The model combines both graphs into one representation to estimate binding affinity.",
   },
   {
     icon: FlaskConical,
     title: "Virtual Screening",
-    desc: "Batch screen 147+ compounds against protein targets, ranked by predicted binding affinity.",
-    back: "Results sorted by pKd score with stability labels. Top candidate: 2PQ9 (HIV Protease, pKd 11.9) from our screening run.",
+    desc: "The prototype simulates how a screening report could rank entries.",
+    back: "The prototype generates illustrative rankings. Molecule Lab displays the saved CSV values.",
   },
 ];
 
 // FIXED: Correct tech stack + datasets separated
 const techStack = [
-  { name: "PyTorch Geometric", role: "GINEConv GNN layers" },
+  { name: "PyTorch Geometric", role: "Graph neural networks" },
   { name: "RDKit", role: "SMILES → molecular graph" },
-  { name: "FastAPI", role: "REST API backend" },
+  { name: "FastAPI", role: "Python API design" },
   { name: "React + Vite", role: "Frontend UI" },
   { name: "Python", role: "ML pipeline core" },
   { name: "Framer Motion", role: "UI animations" },
@@ -79,17 +79,17 @@ const techStack = [
 const datasets = [
   {
     name: "ChEMBL 36",
-    stat: "2M+",
-    statLabel: "Bioactivity Datapoints",
-    desc: "Used for pre-training the GIN model on large-scale drug-protein interaction data.",
+    stat: "149,996",
+    statLabel: "Valid molecular graphs",
+    desc: "The notebook built 149,996 valid molecular graphs from 150,000 sampled structures.",
     glow: "rgba(123,47,247,0.4)",
     border: "border-purple-500/40",
   },
   {
     name: "PDBbind v2013",
-    stat: "2,764",
-    statLabel: "Protein-Ligand Complexes",
-    desc: "Used for fine-tuning on experimentally measured binding affinities between proteins and drug molecules.",
+    stat: "147",
+    statLabel: "Processed training pairs",
+    desc: "The DualGNN training run processed 147 pairs. Molecule Lab uses a separate 195-record export.",
     glow: "rgba(0,212,255,0.4)",
     border: "border-cyan-500/40",
   },
@@ -126,26 +126,24 @@ const Landing = () => {
           <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
             {/* FIXED headline */}
             <h1 className="bg-gradient-to-r from-orange-400 via-purple-400 to-cyan-400 bg-clip-text text-5xl font-black leading-tight tracking-tight text-transparent md:text-6xl xl:text-7xl">
-              Discover Tomorrow's Drugs with Quantum AI
+              Exploring Molecular Binding Affinity
             </h1>
             {/* FIXED subtext */}
             <p className="mt-6 max-w-xl text-base leading-relaxed text-gray-300">
-              QuantaCure uses Graph Neural Networks and quantum-mechanical simulation to predict
-              molecular binding affinity and accelerate drug discovery — from SMILES input to
-              ranked drug candidates in milliseconds.
+              Explore protein–ligand binding through molecular structures, graph neural networks and quantum simulations. Follow the research from the dataset to the saved results.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <button
                 onClick={() => navigate("/molecule-testing")}
                 className="rounded-md bg-gradient-to-r from-cyan-500 to-purple-600 px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_25px_rgba(0,212,255,0.4)] transition-all hover:shadow-[0_0_40px_rgba(123,47,247,0.6)]"
               >
-                Run a Prediction
+                Explore Molecule Lab
               </button>
               <button
-                onClick={() => navigate("/quantum")}
+                onClick={() => navigate("/overview")}
                 className="rounded-md border border-cyan-400/50 px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-cyan-300 transition-all hover:bg-cyan-500/10"
               >
-                Explore the Science
+                View Research Overview
               </button>
             </div>
           </motion.div>
@@ -305,7 +303,7 @@ const Landing = () => {
             Training Data
           </motion.h2>
           <motion.p {...fadeUp} className="mb-12 text-center text-sm text-gray-400">
-            These are datasets — not tools. They were used to train and fine-tune the GIN model.
+            The training notebook uses two datasets at different stages.
           </motion.p>
           <div className="grid gap-6 md:grid-cols-2 max-w-3xl mx-auto">
             {datasets.map((d, i) => (

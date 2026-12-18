@@ -12,11 +12,11 @@ const team = [
 const milestones = [
   { date: "Q3 2025", title: "Project Kickoff", desc: "Literature review, problem framing, dataset selection." },
   { date: "Q4 2025", title: "Data Pipeline", desc: "ChEMBL 36 + PDBbind ingestion, featurization, GIN baseline." },
-  { date: "Q1 2026", title: "Quantum Layer", desc: "VQE + FidelityQuantumKernel integrated into the GNN edges." },
+  { date: "Q1 2026", title: "Quantum Layer", desc: "Experiments with quantum feature maps and fidelity kernels." },
   { date: "Q2 2026", title: "Project Demo", desc: "Screening simulations, project assistant and final defense." },
 ];
 
-const stack = ["React", "Python", "Qiskit", "TensorFlow", "FastAPI", "Supabase"];
+const stack = ["React", "Python", "Qiskit", "PyTorch", "FastAPI", "RDKit", "Cloudflare Pages"];
 
 const TeamPage = () => (
   <div className="relative min-h-screen bg-background text-white">
