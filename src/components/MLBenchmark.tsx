@@ -105,7 +105,7 @@ const MLBenchmark = () => {
             <span className="font-mono text-xs uppercase tracking-widest text-accent">ML Dashboard</span>
           </div>
           <h2 className="text-3xl font-bold text-foreground">Model Benchmarking</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Saved training history · Regression results</p>
+          <p className="mt-2 text-sm text-muted-foreground">Saved regression metrics · Evaluation records were also used in training.</p>
         </motion.div>
 
         {/* Regression Metrics */}

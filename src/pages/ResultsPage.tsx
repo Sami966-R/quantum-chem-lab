@@ -85,7 +85,7 @@ const ResultsPage = () => {
             <span className="font-mono text-xs uppercase tracking-widest text-accent">Results Visualization</span>
           </div>
           <h1 className="text-3xl font-bold text-foreground">Results Dashboard</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Saved evaluation data from ml_results.json · Loaded via the portfolio API</p>
+          <p className="mt-2 text-sm text-muted-foreground">Saved charts from ml_results.json · The training run used the evaluation records during fitting.</p>
         </motion.div>
 
         <div className="grid gap-6">
