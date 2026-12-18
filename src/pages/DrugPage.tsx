@@ -28,14 +28,10 @@ const DrugPage = () => {
         </motion.p>
       </section>
       <div className="mt-12 flex justify-center">
- <motion.img
-  src="/Drug_Discovery_using_Hybrid_AI_1.jpg"
-  alt="Quantum Drug Discovery Pipeline"
-  initial={{ opacity: 0, scale: 0.9 }}
-  animate={{ opacity: 1, scale: 1 }}
-  transition={{ duration: 0.6 }}
-  className="rounded-xl max-w-4xl w-full shadow-[0_0_40px_rgba(0,212,255,0.3)]"
-/>
+ <figure className="mx-6 overflow-hidden rounded-xl border border-cyan-400/30 bg-slate-900">
+  <img src="/api/structure/10gs" alt="RDKit ligand structure for PDB entry 10gs" className="w-full max-w-md bg-white" />
+  <figcaption className="p-4 text-center text-sm text-cyan-200">PDBbind · 10gs · Recorded affinity 3.82</figcaption>
+</figure>
       </div>
 
       {/* PIPELINE */}
