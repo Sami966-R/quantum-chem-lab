@@ -5,7 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import PageTimelapse from "./components/PageTimelapse";
-import QuantaCureChat from "./components/QuantaCureChat";
+import ProjectGuide from "./components/QuantaCureChat";
 import ParticleBackground from "./components/ParticleBackground";
 import GlowCursor from "./components/GlowCursor";
 
@@ -48,7 +48,7 @@ const App = () => (
         </Suspense>
         <PageTimelapse />
       </BrowserRouter>
-      <QuantaCureChat />
+      <ProjectGuide />
     </TooltipProvider>
   </QueryClientProvider>
 );

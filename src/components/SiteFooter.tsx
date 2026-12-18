@@ -1,4 +1,4 @@
-import { Github, Twitter, Linkedin, Mail } from "lucide-react";
+import { Github } from "lucide-react";
 
 const SiteFooter = () => (
   <footer className="relative mt-20">
@@ -9,19 +9,11 @@ const SiteFooter = () => (
           QUANTACURE
         </p>
         <p className="text-xs text-gray-400">
-          Quanta Cure © 2025 — AI Powered Cancer Detection.
+          Quanta Cure © 2025 — Molecular Binding Affinity.
         </p>
         <div className="flex items-center gap-4">
-          {[Github, Twitter, Linkedin, Mail].map((Icon, i) => (
-            <a
-              key={i}
-              href="#"
-              className="text-gray-400 transition-colors hover:text-cyan-400"
-              aria-label="Social link"
-            >
-              <Icon className="h-4 w-4" />
-            </a>
-          ))}
+          <a href="https://github.com/Sami966-R/quantum-chem-lab" className="flex items-center gap-2 hover:text-cyan-400"><Github size={16} /> Frontend</a>
+          <a href="https://github.com/Sami966-R/fastapi-backend" className="flex items-center gap-2 hover:text-cyan-400"><Github size={16} /> Backend</a>
         </div>
       </div>
     </div>

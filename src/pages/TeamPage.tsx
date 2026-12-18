@@ -13,7 +13,7 @@ const milestones = [
   { date: "Q3 2025", title: "Project Kickoff", desc: "Literature review, problem framing, dataset selection." },
   { date: "Q4 2025", title: "Data Pipeline", desc: "ChEMBL 36 + PDBbind ingestion, featurization, GIN baseline." },
   { date: "Q1 2026", title: "Quantum Layer", desc: "VQE + FidelityQuantumKernel integrated into the GNN edges." },
-  { date: "Q2 2026", title: "Clinical Demo", desc: "Live virtual screening, RAG assistant, FYP defense." },
+  { date: "Q2 2026", title: "Project Demo", desc: "Screening simulations, project assistant and final defense." },
 ];
 
 const stack = ["React", "Python", "Qiskit", "TensorFlow", "FastAPI", "Supabase"];
@@ -40,9 +40,7 @@ const TeamPage = () => (
       >
         <Quote className="mb-3 h-6 w-6 text-cyan-400" />
         <p className="text-xl leading-relaxed text-white md:text-2xl">
-          Our mission is to merge quantum computing with deep learning to make cancer detection
-          <span className="bg-gradient-to-r from-orange-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent"> faster, smarter, and more accessible </span>
-          for every patient on Earth.
+          We explore how graph neural networks can estimate molecular binding affinity and how quantum methods might complement classical models.
         </p>
       </motion.div>
 

@@ -7,9 +7,7 @@ import {
 import { Brain, TrendingUp, Activity, Target, BarChart3, RefreshCw, AlertCircle } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
-const API_URL = import.meta.env.VITE_API_URL || "https://fastapi-backend-3-wqvz.onrender.com";
-const HEADERS = { "ngrok-skip-browser-warning": "true" };
-const POLL_INTERVAL = 30000;
+const API_URL = "/api";
 
 function useFetch<T>(endpoint: string) {
   const [data, setData] = useState<T | null>(null);
@@ -19,7 +17,7 @@ function useFetch<T>(endpoint: string) {
   const refetch = useCallback(async () => {
     try {
       setLoading(true);
-      const res = await fetch(`${API_URL}${endpoint}`, { headers: HEADERS });
+      const res = await fetch(`${API_URL}${endpoint}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
       setData(json);
@@ -34,8 +32,6 @@ function useFetch<T>(endpoint: string) {
 
   useEffect(() => {
     refetch();
-    const id = setInterval(refetch, POLL_INTERVAL);
-    return () => clearInterval(id);
   }, [refetch]);
 
   return { data, loading, error, refetch };
@@ -88,7 +84,7 @@ const lightTooltipStyle = {
 const MLBenchmark = () => {
   const training = useFetch<any>("/ml-dashboard/training-curve");
   const scatter = useFetch<any>("/ml-dashboard/actual-vs-predicted");
-  const classification = useFetch<any>("/ml-dashboard/classification-metrics");
+  const regression = useFetch<any>("/ml-dashboard/metrics");
 
   // API returns flat array: [{epoch, train_loss, ...}, ...]
   const trainingChartData = training.data?.training_curve || training.data?.data || [];
@@ -97,7 +93,7 @@ const MLBenchmark = () => {
   const scatterData = scatter.data?.actual_vs_predicted || scatter.data?.data || [];
 
   // Metrics are at data.metrics or directly on data
-  const classMetrics = classification.data?.metrics || classification.data?.data || classification.data;
+  const metrics = regression.data?.metrics || regression.data?.data || regression.data;
 
   return (
     <section id="ml" className="section-gradient relative py-20">
@@ -108,28 +104,28 @@ const MLBenchmark = () => {
             <Brain className="h-5 w-5 text-accent" />
             <span className="font-mono text-xs uppercase tracking-widest text-accent">ML Dashboard</span>
           </div>
-          <h2 className="text-3xl font-bold text-foreground">Live Model Benchmarking</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Real-time training metrics · Regression results</p>
+          <h2 className="text-3xl font-bold text-foreground">Model Benchmarking</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Saved training history · Regression results</p>
         </motion.div>
 
         {/* Regression Metrics */}
         <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {classification.loading ? (
+          {regression.loading ? (
             <>
               <Skeleton className="h-24 rounded-lg" />
               <Skeleton className="h-24 rounded-lg" />
               <Skeleton className="h-24 rounded-lg" />
             </>
-          ) : classification.error ? (
+          ) : regression.error ? (
             <div className="col-span-3">
-              <ErrorMsg msg={classification.error} onRetry={classification.refetch} />
+              <ErrorMsg msg={regression.error} onRetry={regression.refetch} />
             </div>
-          ) : classMetrics ? (
+          ) : metrics ? (
             <>
               {[
-                { label: "R² Score", value: classMetrics.r2_score?.toFixed(4), icon: Target, color: "text-accent" },
-                { label: "RMSE", value: classMetrics.rmse?.toFixed(4), icon: Activity, color: "text-[hsl(var(--glow-success))]" },
-                { label: "MAE", value: classMetrics.mae?.toFixed(4), icon: BarChart3, color: "text-[hsl(var(--glow-info))]" },
+                { label: "R² Score", value: metrics.r2_score?.toFixed(2), icon: Target, color: "text-accent" },
+                { label: "RMSE", value: metrics.rmse?.toFixed(2), icon: Activity, color: "text-[hsl(var(--glow-success))]" },
+                { label: "MAE", value: metrics.mae?.toFixed(2), icon: BarChart3, color: "text-[hsl(var(--glow-info))]" },
               ].map((m) => (
                 <motion.div key={m.label} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                   <GlassCard className="flex items-center gap-4">
