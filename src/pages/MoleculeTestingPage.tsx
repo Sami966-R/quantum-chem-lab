@@ -41,7 +41,7 @@ export default function MoleculeTestingPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
-      <main className="mx-auto max-w-6xl px-5 pt-28 pb-36">
+      <main className="relative z-10 mx-auto max-w-6xl px-5 pt-28 pb-36">
         <p className="font-mono text-xs tracking-widest text-cyan-300">PDBbind · {rows.length} complexes</p>
         <h1 className="my-3 text-4xl font-bold">Molecule Lab</h1>
         <div className="flex flex-wrap items-end gap-2 mb-5">

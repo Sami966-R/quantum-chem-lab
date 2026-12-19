@@ -25,7 +25,7 @@ export default function Overview() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
-      <main className="mx-auto max-w-6xl px-5 pt-28 pb-12">
+      <main className="relative z-10 mx-auto max-w-6xl px-5 pt-28 pb-12">
         <p className="font-mono text-xs uppercase tracking-widest text-orange-400">Research overview</p>
         <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight md:text-5xl">How does a molecule bind to a protein?</h1>
         <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
