@@ -1,8 +1,19 @@
 # QuantaCure · Molecular binding affinity
 
-[Live demo](https://quantum-chem-lab.pages.dev/) · [Molecule Lab](https://quantum-chem-lab.pages.dev/molecule-testing) · [Research code and data](https://github.com/Sami966-R/fastapi-backend)
+[Open workspace](https://quantum-chem-lab.pages.dev/) · [Molecule Lab](https://quantum-chem-lab.pages.dev/molecule-testing) · [Research code and data](https://github.com/Sami966-R/fastapi-backend)
 
-QuantaCure is a final-year research project exploring how graph neural networks represent ligands and protein pockets. This React and TypeScript frontend presents the recorded experiments alongside a quantum simulation demo.
+QuantaCure brings molecular structures, recorded binding affinities and model evaluations into one research workspace. Use it to review individual ligands, compare records and trace each result to its source.
+
+## Repository map
+
+| Path | Responsibility |
+| --- | --- |
+| `src/pages/` | Route views for research, benchmarks and screening |
+| `src/components/` | Navigation, charts and shared interface elements |
+| `src/data/` | Ligand records and compressed RDKit drawings |
+| `functions/api/` | Read-only Cloudflare endpoints and saved metrics |
+| `scripts/` | Data integrity checks |
+| `docs/` | [Release and verification guide](docs/release.md) |
 
 ## Try the lab
 
@@ -17,7 +28,7 @@ The [FastAPI prototype](https://github.com/Sami966-R/fastapi-backend/blob/main/m
 
 The [benchmark](https://quantum-chem-lab.pages.dev/benchmark) and [results](https://quantum-chem-lab.pages.dev/results) show a saved run with 147 pairs, 30 epochs and 16 plotted actual/predicted pairs. Recorded metrics were R² 0.32, RMSE 1.57 and MAE 1.14. Evaluation records also participated in training, so these scores cannot establish performance on unseen molecules.
 
-## How the demo runs
+## Deployment architecture
 
 Cloudflare Pages serves the Vite build. Pages Functions under `functions/api` serve saved data from [pdbbind_with_affinity.csv](https://github.com/Sami966-R/fastapi-backend/blob/main/pdbbind_with_affinity.csv) and [ml_results.json](https://github.com/Sami966-R/fastapi-backend/blob/main/ml_results.json). The lab also bundles `src/data/records.json` for immediate display. Source changes require refreshing the snapshots and redeploying.
 
@@ -36,6 +47,7 @@ With Node.js 22 and npm, run these commands from the repository root.
 
 ```sh
 npm install
+node scripts/check-data.mjs
 npm run build
 npx wrangler pages dev dist
 ```

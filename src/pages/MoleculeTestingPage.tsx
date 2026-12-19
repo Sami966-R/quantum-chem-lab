@@ -85,11 +85,11 @@ export default function MoleculeTestingPage() {
                 <h2 className="font-semibold">Simulation modes</h2>
                 <div className="my-3 flex flex-wrap gap-2">{modes.map((name,i) => <button key={name} aria-pressed={mode===i} className={button+(mode===i?" bg-violet-600 text-white":"")} onClick={() => setMode(i)}>{name}</button>)}</div>
                 <p aria-live="polite" className="text-violet-200">{modes[mode]} preset · {presets[mode]}%</p>
-                <p className="mt-2 text-sm text-slate-300">The FastAPI prototype uses the same GIN model in each mode. This fixed demo percentage leaves the recorded affinity unchanged.</p>
+                <p className="mt-2 text-sm text-slate-300">Each mode uses a fixed simulation percentage. Switching modes preserves the recorded affinity.</p>
               </section>
               <details className="rounded-xl border p-4 text-sm">
-                <summary className="cursor-pointer">How the prototype processes a ligand</summary>
-                <p className="mt-3">RDKit converts SMILES into a graph with six features per atom. Two 128-channel GIN layers combine neighbouring atom features. Sum pooling feeds a regression head. This demo displays saved CSV values without running inference.</p>
+                <summary className="cursor-pointer">How the GIN model processes a ligand</summary>
+                <p className="mt-3">RDKit converts SMILES into a graph with six features per atom. Two 128-channel GIN layers combine neighbouring atom features. Sum pooling feeds a regression head. Molecule Lab displays recorded values from the PDBbind dataset.</p>
               </details>
             </div>
           </article>}

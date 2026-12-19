@@ -1,33 +1,20 @@
-name: Publish QuantaCure
+name: QuantaCure build and data checks
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
-concurrency: pages
 jobs:
-  publish:
+  verify:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node scripts/check-data.mjs
       - run: npm install --no-audit --no-fund
-      - name: Build static portfolio for GitHub Pages
-        run: |
-          sed -i 's/BrowserRouter/HashRouter/g; /<QuantaCureChat />/d' src/App.tsx
-          sed -i 's|<LiveTesting />||; s|<MoleculePredictor />||; s|Live Molecule Testing Lab|Molecule Testing Lab|; s|Test molecules in real-time using AI + Quantum simulation|Live predictions are offline. Explore the project overview and source code below.|; s|</p>|</p><p className="mt-6 text-cyan-300"><a href="#/overview">Project overview</a> · <a href="https://github.com/Sami966-R/fastapi-backend">FastAPI source</a></p>|' src/pages/MoleculeTestingPage.tsx
-          sed -i 's|<body>|<body><aside style="background:#13182c;color:white;text-align:center;padding:10px;font:14px system-ui;position:fixed;bottom:0;left:0;right:0;z-index:10000">Portfolio preview · Live API offline · Screening examples are simulated · <a style="color:#67e8f9" href="https://github.com/Sami966-R/quantum-chem-lab">Source code</a></aside>|' index.html
-          npm run build -- --base /quantum-chem-lab/
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - uses: actions/deploy-pages@v4
-        id: deployment
+      - run: npm run build

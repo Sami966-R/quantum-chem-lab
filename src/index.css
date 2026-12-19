@@ -135,3 +135,10 @@ body { cursor: none; }
     border-radius: 3px;
   }
 }
+
+/* Keep the decorative canvas behind both static and animated route content. */
+#root { isolation: isolate; }
+#root > .min-h-screen.bg-background { background-color: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  #root > canvas { display: none; }
+}

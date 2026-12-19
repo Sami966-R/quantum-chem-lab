@@ -50,7 +50,7 @@ const tech = [
     icon: Atom,
     title: "Quantum Simulation",
     desc: "The hybrid notebooks explore quantum feature maps and molecular similarity.",
-    back: "The Quantum page explains the simulation and the three mode labels used in the prototype.",
+    back: "Compare the Classical, Hybrid and Quantum simulation settings.",
   },
   {
     icon: Brain,
@@ -61,8 +61,8 @@ const tech = [
   {
     icon: FlaskConical,
     title: "Virtual Screening",
-    desc: "The prototype simulates how a screening report could rank entries.",
-    back: "The prototype generates illustrative rankings. Molecule Lab displays the saved CSV values.",
+    desc: "Compare each ligand with the full set of recorded affinities.",
+    back: "Molecule Lab ranks 195 records by affinity. Equal values share a rank.",
   },
 ];
 

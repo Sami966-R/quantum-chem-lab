@@ -10,7 +10,6 @@ const fadeUp = {
   transition: { duration: 0.7 },
 };
 
-// FIXED: Real drug discovery architecture from your actual backend
 const stages = [
   {
     icon: Dna,
@@ -62,7 +61,6 @@ const stages = [
   },
 ];
 
-// FIXED: Three real prediction modes from your backend
 const modes = [
   {
     title: "Classical Mode",
@@ -150,7 +148,6 @@ const QuantumPage = () => (
   <div className="relative min-h-screen bg-background text-white">
     <Navigation />
 
-    {/* ── HERO (FIXED: drug discovery, not cancer) ── */}
     <section className="container mx-auto px-4 pt-32 pb-12">
       <motion.div {...fadeUp} className="text-center">
         <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5">
@@ -160,9 +157,8 @@ const QuantumPage = () => (
         <h1 className="bg-gradient-to-r from-orange-400 via-purple-400 to-cyan-400 bg-clip-text text-4xl font-black text-transparent md:text-6xl">
           Quantum Meets Drug Discovery
         </h1>
-        {/* FIXED subtitle */}
         <p className="mx-auto mt-4 max-w-2xl text-base text-gray-300">
-          Explore the graph model behind the FastAPI prototype and the quantum concepts studied in separate notebook experiments.
+          Explore the graph model behind the FastAPI service and the quantum concepts studied in separate notebook experiments.
         </p>
       </motion.div>
 
@@ -188,7 +184,6 @@ const QuantumPage = () => (
           <circle cx="100" cy="100" r="20" fill="#1a0a2e" stroke="#7b2ff7" strokeWidth="1.5" />
           <circle cx="300" cy="100" r="28" fill="#0a1a2e" stroke="#00d4ff" strokeWidth="2" />
           <circle cx="500" cy="100" r="20" fill="#0a2e1a" stroke="#00ff88" strokeWidth="1.5" />
-          {/* FIXED node labels */}
           <text x="100" y="155" textAnchor="middle" fill="#9ca3af" fontSize="10" fontFamily="monospace">Molecular graph</text>
           <text x="300" y="158" textAnchor="middle" fill="#00d4ff" fontSize="11" fontFamily="monospace" fontWeight="bold">QuantaCure GIN</text>
           <text x="500" y="155" textAnchor="middle" fill="#9ca3af" fontSize="10" fontFamily="monospace">Affinity estimate</text>
@@ -196,13 +191,12 @@ const QuantumPage = () => (
       </motion.div>
     </section>
 
-    {/* ── FULL ARCHITECTURE SHOWCASE (FIXED: real pipeline) ── */}
     <section className="container mx-auto px-4 py-16">
       <motion.div {...fadeUp} className="text-center mb-12">
         <h2 className="bg-gradient-to-r from-orange-400 via-purple-400 to-cyan-400 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">
           System Architecture
         </h2>
-        <p className="mt-3 text-sm text-gray-400">How the FastAPI prototype processes a molecule</p>
+        <p className="mt-3 text-sm text-gray-400">How the FastAPI service processes a molecule</p>
       </motion.div>
 
       <div className="relative grid gap-6 md:grid-cols-3 lg:grid-cols-6">
@@ -243,13 +237,12 @@ const QuantumPage = () => (
       </div>
     </section>
 
-    {/* ── PREDICTION MODES (FIXED: real 3 modes with correct confidence scores) ── */}
     <section className="container mx-auto px-4 py-16">
       <motion.div {...fadeUp} className="text-center mb-12">
         <h2 className="bg-gradient-to-r from-orange-400 via-purple-400 to-cyan-400 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">
           Three simulation presets
         </h2>
-        <p className="mt-3 text-sm text-gray-400">The prototype assigns a fixed percentage to each mode. These values illustrate the interface and do not measure prediction accuracy.</p>
+        <p className="mt-3 text-sm text-gray-400">Each mode has a fixed simulation percentage. These values do not measure prediction accuracy.</p>
       </motion.div>
 
       <div className="grid gap-6 md:grid-cols-3">
@@ -274,7 +267,7 @@ const QuantumPage = () => (
               <span className="bg-gradient-to-r from-orange-400 via-purple-400 to-cyan-400 bg-clip-text text-3xl font-black text-transparent">
                 {m.confidence}%
               </span>
-              <span className="text-xs text-gray-400">demo preset</span>
+              <span className="text-xs text-gray-400">simulation preset</span>
             </div>
             <ul className="mt-4 space-y-2">
               {m.features.map((f) => (
