@@ -1,6 +1,9 @@
 # QuantaCure · Molecular binding affinity
 
-[Open workspace](https://quantum-chem-lab.pages.dev/) · [Molecule Lab](https://quantum-chem-lab.pages.dev/molecule-testing) · [Research code and data](https://github.com/Sami966-R/fastapi-backend)
+**Live website**  
+[https://quantum-chem-lab.pages.dev/](https://quantum-chem-lab.pages.dev/)
+
+[Overview](https://quantum-chem-lab.pages.dev/overview) · [Benchmarks](https://quantum-chem-lab.pages.dev/benchmark) · [Molecule Lab](https://quantum-chem-lab.pages.dev/molecule-testing) · [Research code and data](https://github.com/Sami966-R/fastapi-backend)
 
 QuantaCure brings molecular structures, recorded binding affinities and model evaluations into one research workspace. Use it to review individual ligands, compare records and trace each result to its source.
 
